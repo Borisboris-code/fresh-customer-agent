@@ -1,0 +1,21 @@
+
+services:
+  ollama:
+    image: ollama/ollama:latest
+    container_name: carbon-bot-ollama
+    ports:
+      - "11434:11434"
+    volumes:
+      - carbon_bot_ollama_data:/root/.ollama
+    restart: unless-stopped
+    # GPU 設定，需要確認驅動程式問題
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+
+volumes:
+  carbon_bot_ollama_data:

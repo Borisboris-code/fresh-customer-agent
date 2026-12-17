@@ -1,0 +1,30 @@
+# 環境變數
+.env
+
+# Python
+__pycache__/
+*.pyc
+
+# 虛擬環境
+.venv/
+.venv_rag/
+venv/
+
+# RAG 向量資料庫
+chroma_db/
+
+# 系統檔案
+.DS_Store
+Thumbs.db
+
+# Hermes Agent 執行資料
+hermes_agent_data/
+
+# 不納入目前未使用的客服提示文件
+skills/
+
+# 測試程式
+test_ollama.py
+
+# 備份設定
+docker-compose.backup.yml
